@@ -52,9 +52,13 @@ app.get("/listings/:id", async (req,res)=>{
 //CREATE ROUTE
 app.post("/listings", async (req,res)=>{
     // let {title,description,image,price,location,country}=req.body;
-    const newListing= new Listing(req.body.listing);
-    await newListing.save();
-    res.redirect("/listings");
+    try{
+        const newListing= new Listing(req.body.listing);
+        await newListing.save();
+        res.redirect("/listings");
+    }catch(err){
+        next(err);
+    }
 })
 
 
@@ -92,6 +96,9 @@ app.delete("/listings/:id",async (req,res)=>{
 //     console.log("sample was saved");
 //     res.send("succesful");
 // });
+app.use((err,req,res,next)=>{
+    res.send("something went wrong")
+})
 app.listen(8080, () =>{
     console.log("server is listening");
 });
